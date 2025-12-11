@@ -1,0 +1,182 @@
+<!-- 森森回忆页面 -->
+<view class="container {{fontClass}} {{pageTransition ? 'page-enter' : ''}}" style="background-image: url('{{getImageUrl('background', 'memories-bg')}}');">
+
+  <!-- 页面过渡动画 -->
+  <view class="tree-transition {{pageTransition ? '' : 'hidden'}}">
+    <view class="tree-leaves"></view>
+  </view>
+
+  <!-- 头像入口 -->
+  <view class="avatar-container" bindtap="onAvatarTap">
+    <image class="avatar" src="{{userInfo.avatar || getImageUrl('avatar', 'default-avatar-80')}}" mode="aspectFill"></image>
+    <image class="avatar-frame" src="{{userInfo.avatarFrame || getImageUrl('avatar', 'default-frame-96')}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">森森回忆</text>
+    <text class="page-subtitle">记录美好时刻，珍藏森森记忆</text>
+  </view>
+
+  <!-- 添加回忆按钮 -->
+  <view class="add-btn-container">
+    <button class="add-memory-btn" bindtap="showAddMemory">
+      <text class="btn-icon">🌟</text>
+      <text>添加回忆</text>
+    </button>
+  </view>
+
+  <!-- 过滤标签 -->
+  <view class="filter-tabs">
+    <view class="filter-item {{currentFilter === 'all' ? 'active' : ''}}" bindtap="filterMemories" data-filter="all">
+      <text class="filter-icon">📖</text>
+      <text>全部</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'text' ? 'active' : ''}}" bindtap="filterMemories" data-filter="text">
+      <text class="filter-icon">📝</text>
+      <text>文字</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'image' ? 'active' : ''}}" bindtap="filterMemories" data-filter="image">
+      <text class="filter-icon">📷</text>
+      <text>图片</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'video' ? 'active' : ''}}" bindtap="filterMemories" data-filter="video">
+      <text class="filter-icon">🎬</text>
+      <text>视频</text>
+    </view>
+  </view>
+
+  <!-- 回忆列表 -->
+  <scroll-view class="memories-list" scroll-y="true">
+    <view class="memory-item" wx:for="{{filteredMemories}}" wx:key="id">
+      <!-- 回忆头部 -->
+      <view class="memory-header">
+        <view class="memory-type-icon">{{item.typeIcon}}</view>
+        <view class="memory-timestamp">{{item.relativeTime}}</view>
+        <view class="memory-actions">
+          <view class="action-btn" bindtap="editMemory" data-id="{{item.id}}">✏️</view>
+          <view class="action-btn" bindtap="deleteMemory" data-id="{{item.id}}">🗑️</view>
+        </view>
+      </view>
+      
+      <!-- 回忆标题 -->
+      <view class="memory-title">{{item.title}}</view>
+      
+      <!-- 回忆媒体内容 -->
+      <view class="memory-media" wx:if="{{item.type !== 'text' && item.mediaPath}}">
+          <image wx:if="{{item.type === 'image'}}" 
+                 src="{{item.mediaPath}}" 
+                 mode="aspectFill" 
+                 class="memory-image"
+                 bindtap="previewMedia"
+                 data-id="{{item.id}}"
+                 binderror="onImageError">
+        </image>
+        <view wx:if="{{item.type === 'video'}}" 
+              class="memory-video"
+              bindtap="previewMedia"
+              data-id="{{item.id}}">
+          <image src="{{item.mediaPath}}" 
+                 mode="aspectFill" 
+                 class="memory-video-thumbnail"
+                 binderror="onImageError"></image>
+          <view class="video-play-btn">▶️</view>
+        </view>
+      </view>
+      
+      <!-- 回忆内容 -->
+      <view class="memory-content">{{item.content}}</view>
+      
+      <!-- 回忆底部 -->
+      <view class="memory-footer">
+        <view class="memory-likes" bindtap="likeMemory" data-id="{{item.id}}">
+          <text class="like-icon">❤️</text>
+          <text>{{item.likes}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredMemories.length === 0}}">
+      <view class="empty-icon">📭</view>
+      <text class="empty-text">还没有{{currentFilter === 'all' ? '' : currentFilterName}}回忆</text>
+      <button class="empty-action-btn" bindtap="showAddMemory">添加第一个回忆</button>
+    </view>
+  </scroll-view>
+
+  <!-- 添加/编辑回忆弹窗 -->
+  <view class="memory-modal {{showAddMemory ? 'show' : ''}}" bindtap="closeAddMemory">
+    <view class="memory-panel" catchtap="preventBubble">
+      <!-- 弹窗头部 -->
+      <view class="panel-header">
+        <text class="panel-title">{{editingMemory ? '编辑回忆' : '添加回忆'}}</text>
+        <view class="panel-close" bindtap="closeAddMemory">×</view>
+      </view>
+      
+      <!-- 弹窗内容 -->
+      <scroll-view class="panel-content" scroll-y="true">
+        <!-- 回忆类型选择 -->
+        <view class="form-group">
+          <text class="form-label">回忆类型</text>
+          <view class="type-selector">
+            <view class="type-option {{memoryForm.type === type.id ? 'active' : ''}}" 
+                  wx:for="{{memoryTypes}}" 
+                  wx:key="id"
+                  bindtap="selectMemoryType" 
+                  data-type="{{type.id}}">
+              <text class="type-icon">{{type.icon}}</text>
+              <text class="type-name">{{type.name}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 回忆标题 -->
+        <view class="form-group">
+          <text class="form-label">回忆标题</text>
+          <input class="form-input" 
+                 placeholder="给你的回忆起个名字吧" 
+                 value="{{memoryForm.title}}"
+                 bindinput="onFormInput"
+                 data-field="title"
+                 maxlength="30"></input>
+        </view>
+        
+        <!-- 回忆媒体选择 -->
+        <view class="form-group" wx:if="{{memoryForm.type !== 'text'}}">
+          <text class="form-label">选择{{memoryForm.type === 'image' ? '图片' : '视频'}}</text>
+          <view class="media-selector" bindtap="chooseMedia">
+          <image wx:if="{{memoryForm.mediaPath}}" 
+                 src="{{memoryForm.mediaPath}}" 
+                 mode="aspectFill" 
+                 class="media-preview"
+                 binderror="onImageError"></image>
+            <view wx:else class="media-placeholder">
+              <text class="placeholder-icon">{{memoryForm.type === 'image' ? '📷' : '🎬'}}</text>
+              <text>点击选择{{memoryForm.type === 'image' ? '图片' : '视频'}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 回忆内容 -->
+        <view class="form-group">
+          <text class="form-label">回忆内容</text>
+          <textarea class="form-textarea" 
+                    placeholder="记录下这个美好的时刻..." 
+                    value="{{memoryForm.content}}"
+                    bindinput="onFormInput"
+                    data-field="content"
+                    maxlength="500"
+                    auto-height></textarea>
+        </view>
+      </scroll-view>
+      
+      <!-- 弹窗底部 -->
+      <view class="panel-footer">
+        <button class="panel-btn cancel-btn" bindtap="closeAddMemory">取消</button>
+        <button class="panel-btn save-btn" bindtap="saveMemory" disabled="{{!memoryForm.title.trim() || !memoryForm.content.trim()}}">
+          {{editingMemory ? '更新' : '保存'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

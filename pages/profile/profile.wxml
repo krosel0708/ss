@@ -1,0 +1,192 @@
+<!-- 个人中心页面 -->
+<view class="container {{fontClass}} {{pageTransition ? 'page-enter' : ''}}" style="background-image: url('{{getImageUrl('background', 'profile-bg')}}');">
+
+  <!-- 页面过渡动画 -->
+  <view class="tree-transition {{pageTransition ? '' : 'hidden'}}">
+    <view class="tree-leaves"></view>
+  </view>
+
+  <!-- 操作类型切换 -->
+  <view class="action-tabs">
+    <view class="action-tab {{actionType === 'profile' ? 'active' : ''}}" bindtap="switchAction" data-type="profile">
+      <text class="tab-icon">👤</text>
+      <text>个人资料</text>
+    </view>
+    <view class="action-tab {{actionType === 'settings' ? 'active' : ''}}" bindtap="switchAction" data-type="settings">
+      <text class="tab-icon">⚙️</text>
+      <text>设置</text>
+    </view>
+    <view class="action-tab {{actionType === 'achievements' ? 'active' : ''}}" bindtap="switchAction" data-type="achievements">
+      <text class="tab-icon">🏆</text>
+      <text>成就</text>
+    </view>
+  </view>
+
+  <!-- 个人资料内容 -->
+  <view class="profile-content" wx:if="{{actionType === 'profile'}}">
+    <!-- 头像区域 -->
+    <view class="avatar-section">
+      <view class="avatar-container" bindtap="chooseAvatar">
+        <image class="avatar" src="{{userInfo.avatar || getImageUrl('avatar', 'default-avatar-80')}}" mode="aspectFill"></image>
+        <view class="avatar-edit-overlay">
+          <text class="edit-icon">📷</text>
+        </view>
+      </view>
+      <image class="avatar-frame" src="{{userInfo.avatarFrame || getImageUrl('avatar', 'default-frame-96')}}" mode="aspectFill"></image>
+    </view>
+
+    <!-- 昵称区域 -->
+    <view class="nickname-section">
+      <view class="nickname-row">
+        <text class="nickname-label">昵称:</text>
+        <text class="nickname-value">{{userInfo.nickname || '森森用户'}}</text>
+        <view class="edit-btn" bindtap="showChangeNickname">编辑</view>
+      </view>
+    </view>
+
+    <!-- 用户统计 -->
+    <view class="stats-container">
+      <view class="stat-card">
+        <text class="stat-value">{{userStats.shoutsCount}}</text>
+        <text class="stat-label">喊话</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{userStats.treeholeCount}}</text>
+        <text class="stat-label">树洞</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{userStats.memoriesCount}}</text>
+        <text class="stat-label">回忆</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{userStats.totalLikes}}</text>
+        <text class="stat-label">获赞</text>
+      </view>
+    </view>
+
+    <!-- 用户等级 -->
+    <view class="level-container">
+      <text class="level-title">森森等级</text>
+      <view class="level-info">
+        <text class="level-value">Lv.{{userInfo.level || 1}}</text>
+        <text class="level-name">{{userInfo.level >= 5 ? '高级森森' : userInfo.level >= 3 ? '中级森森' : '初级森森'}}</text>
+      </view>
+      <view class="level-progress">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{(userInfo.exp % 100) || 50}}%;"></view>
+        </view>
+        <text class="progress-text">经验值: {{userInfo.exp || 50}}/100</text>
+      </view>
+    </view>
+
+    <!-- 金币显示 -->
+    <view class="coins-section">
+      <text class="coins-icon">🪙</text>
+      <text class="coins-amount">{{userInfo.coins || 0}}</text>
+      <button class="coins-shop-btn" bindtap="goToShop">去商店</button>
+    </view>
+  </view>
+
+  <!-- 设置内容 -->
+  <view class="settings-content" wx:if="{{actionType === 'settings'}}">
+    <!-- 字体设置 -->
+    <view class="setting-section">
+      <view class="setting-header">
+        <text class="setting-title">字体设置</text>
+      </view>
+      <view class="font-options">
+        <view class="font-option {{settings.fontFace === font.id ? 'active' : ''}}" 
+              wx:for="{{fontOptions}}" 
+              wx:key="id"
+              bindtap="selectFont" 
+              data-font-id="{{font.id}}">
+          <text class="font-name" style="font-family: '{{font.id}}'">{{font.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 动画设置 -->
+    <view class="setting-section">
+      <view class="setting-header">
+        <text class="setting-title">动画效果</text>
+      </view>
+      <view class="setting-item" bindtap="toggleSetting" data-setting="animationEnabled">
+        <view class="setting-info">
+          <text class="setting-name">页面切换动画</text>
+          <text class="setting-desc">开启后，页面切换时会有过渡动画</text>
+        </view>
+        <view class="setting-switch {{settings.animationEnabled ? 'on' : 'off'}}">
+          <view class="switch-handle"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 音效设置 -->
+    <view class="setting-section">
+      <view class="setting-header">
+        <text class="setting-title">音效设置</text>
+      </view>
+      <view class="setting-item" bindtap="toggleSetting" data-setting="soundEnabled">
+        <view class="setting-info">
+          <text class="setting-name">音效</text>
+          <text class="setting-desc">开启后，操作时会有音效反馈</text>
+        </view>
+        <view class="setting-switch {{settings.soundEnabled ? 'on' : 'off'}}">
+          <view class="switch-handle"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成就内容 -->
+  <view class="achievements-content" wx:if="{{actionType === 'achievements'}}">
+    <view class="achievement-card {{item.unlocked ? 'unlocked' : 'locked'}}" 
+          wx:for="{{achievements}}" 
+          wx:key="id"
+          bindtap="viewAchievementDetail" 
+          data-id="{{item.id}}">
+      <view class="achievement-icon">{{item.icon}}</view>
+      <view class="achievement-info">
+        <text class="achievement-name">{{item.name}}</text>
+        <text class="achievement-desc">{{item.description}}</text>
+      </view>
+      <view class="achievement-status">
+        <text wx:if="{{item.unlocked}}" class="status-unlocked">已获得</text>
+        <text wx:else class="status-locked">未获得</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 通用底部按钮 -->
+  <view class="common-actions">
+    <button class="home-btn" bindtap="goHome">
+      <text class="btn-icon">🏠</text>
+      <text>返回首页</text>
+    </button>
+    <button class="logout-btn" bindtap="logout">
+      <text class="btn-icon">🚪</text>
+      <text>退出登录</text>
+    </button>
+  </view>
+
+  <!-- 修改昵称弹窗 -->
+  <view class="nickname-modal {{showChangeNickname ? 'show' : ''}}" bindtap="closeChangeNickname">
+    <view class="nickname-panel" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">修改昵称</text>
+        <view class="modal-close" bindtap="closeChangeNickname">×</view>
+      </view>
+      <view class="modal-content">
+        <input class="nickname-input" 
+               placeholder="请输入新昵称" 
+               value="{{newNickname}}"
+               bindinput="onNicknameInput"
+               maxlength="10"></input>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeChangeNickname">取消</button>
+        <button class="confirm-btn" bindtap="saveNickname" disabled="{{!newNickname.trim()}}">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

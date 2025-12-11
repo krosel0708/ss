@@ -1,0 +1,206 @@
+<!-- 商店页面 -->
+<view class="container {{fontClass}} {{pageTransition ? 'page-enter' : ''}}" style="background-image: url('{{getImageUrl('background', 'shop-bg')}}');">
+
+  <!-- 页面过渡动画 -->
+  <view class="tree-transition {{pageTransition ? '' : 'hidden'}}">
+    <view class="tree-leaves"></view>
+  </view>
+
+  <!-- 头像入口 -->
+  <view class="avatar-container" bindtap="onAvatarTap">
+    <image class="avatar" src="{{userInfo.avatar || getImageUrl('avatar', 'default-avatar-80')}}" mode="aspectFill"></image>
+    <image class="avatar-frame" src="{{userInfo.avatarFrame || getImageUrl('avatar', 'default-frame-96')}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 金币显示 -->
+  <view class="coins-display">
+    <text class="coins-icon">🪙</text>
+    <text class="coins-amount">{{userCoins}}</text>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs-container">
+    <view class="tab-item {{currentTab === 'outfits' ? 'active' : ''}}" bindtap="switchTab" data-tab="outfits">
+      <text class="tab-icon">👗</text>
+      <text class="tab-text">装扮</text>
+    </view>
+    <view class="tab-item {{currentTab === 'avatar-frames' ? 'active' : ''}}" bindtap="switchTab" data-tab="avatar-frames">
+      <text class="tab-icon">🖼️</text>
+      <text class="tab-text">头像框</text>
+    </view>
+    <view class="tab-item {{currentTab === 'fonts' ? 'active' : ''}}" bindtap="switchTab" data-tab="fonts">
+      <text class="tab-icon">📝</text>
+      <text class="tab-text">字体</text>
+    </view>
+  </view>
+
+  <!-- 装扮内容 -->
+  <view class="outfits-container" wx:if="{{currentTab === 'outfits'}}">
+    <!-- 装扮分类 -->
+    <view class="outfit-categories">
+      <view class="outfit-category {{currentOutfitCategory === 'head' ? 'active' : ''}}" bindtap="switchOutfitCategory" data-category="head">头部</view>
+      <view class="outfit-category {{currentOutfitCategory === 'body' ? 'active' : ''}}" bindtap="switchOutfitCategory" data-category="body">身体</view>
+      <view class="outfit-category {{currentOutfitCategory === 'accessory' ? 'active' : ''}}" bindtap="switchOutfitCategory" data-category="accessory">配饰</view>
+    </view>
+    
+    <!-- 装扮商品列表 -->
+    <scroll-view class="outfit-items" scroll-y="true">
+      <view class="outfit-item-container" wx:for="{{outfits.head}}" wx:key="id">
+        <view class="outfit-item {{item.unlocked ? 'unlocked' : ''}}" bindtap="showItemDetail" data-type="outfits" data-category="head" data-id="{{item.id}}">
+          <image src="{{item.image}}" mode="aspectFit" class="outfit-image"></image>
+          <view class="outfit-info">
+            <text class="outfit-name">{{item.name}}</text>
+            <view class="outfit-price {{item.unlocked ? 'owned' : ''}}">
+              <text wx:if="{{!item.unlocked}}">{{item.price}} 🪙</text>
+              <text wx:else>已拥有</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="outfit-item-container" wx:for="{{outfits.body}}" wx:key="id">
+        <view class="outfit-item {{item.unlocked ? 'unlocked' : ''}}" bindtap="showItemDetail" data-type="outfits" data-category="body" data-id="{{item.id}}">
+          <image src="{{item.image}}" mode="aspectFit" class="outfit-image"></image>
+          <view class="outfit-info">
+            <text class="outfit-name">{{item.name}}</text>
+            <view class="outfit-price {{item.unlocked ? 'owned' : ''}}">
+              <text wx:if="{{!item.unlocked}}">{{item.price}} 🪙</text>
+              <text wx:else>已拥有</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="outfit-item-container" wx:for="{{outfits.accessory}}" wx:key="id">
+        <view class="outfit-item {{item.unlocked ? 'unlocked' : ''}}" bindtap="showItemDetail" data-type="outfits" data-category="accessory" data-id="{{item.id}}">
+          <image src="{{item.image}}" mode="aspectFit" class="outfit-image"></image>
+          <view class="outfit-info">
+            <text class="outfit-name">{{item.name}}</text>
+            <view class="outfit-price {{item.unlocked ? 'owned' : ''}}">
+              <text wx:if="{{!item.unlocked}}">{{item.price}} 🪙</text>
+              <text wx:else>已拥有</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 头像框内容 -->
+  <view class="avatar-frames-container" wx:if="{{currentTab === 'avatar-frames'}}">
+    <scroll-view class="frame-items" scroll-y="true">
+      <view class="frame-item" wx:for="{{avatarFrames}}" wx:key="id">
+        <view class="frame-content {{item.unlocked ? 'unlocked' : ''}}" bindtap="showItemDetail" data-type="avatarFrames" data-id="{{item.id}}">
+          <image src="{{item.image}}" mode="aspectFit" class="frame-image"></image>
+          <view class="frame-info">
+            <text class="frame-name">{{item.name}}</text>
+            <view class="frame-price {{item.unlocked ? 'owned' : ''}}">
+              <text wx:if="{{!item.unlocked}}">{{item.price}} 🪙</text>
+              <text wx:else>已拥有</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 字体内容 -->
+  <view class="fonts-container" wx:if="{{currentTab === 'fonts'}}">
+    <scroll-view class="font-items" scroll-y="true">
+      <view class="font-item" wx:for="{{fonts}}" wx:key="id">
+        <view class="font-content {{item.unlocked || item.current ? 'unlocked' : ''}}" bindtap="showItemDetail" data-type="fonts" data-id="{{item.id}}">
+          <view class="font-preview {{item.current ? 'current' : ''}}" style="font-family: '{{item.id}}'">森森字体</view>
+          <view class="font-info">
+            <text class="font-name">{{item.name}}</text>
+            <view class="font-status">
+              <text wx:if="{{item.current}}" class="current-font">使用中</text>
+              <text wx:elif="{{item.unlocked}}" class="owned-font">已拥有</text>
+              <text wx:else class="font-price">{{item.price}} 🪙</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 返回首页按钮 -->
+  <view class="home-btn-container">
+    <button class="home-btn" bindtap="goHome">
+      <text class="btn-icon">🏠</text>
+      <text>返回首页</text>
+    </button>
+  </view>
+
+  <!-- 商品详情弹窗 -->
+  <view class="item-detail-modal {{showItemDetail ? 'show' : ''}}" bindtap="closeItemDetail">
+    <view class="item-detail-panel" catchtap="preventBubble">
+      <!-- 弹窗头部 -->
+      <view class="detail-header">
+        <text class="detail-title">{{currentItem.name}}</text>
+        <view class="detail-close" bindtap="closeItemDetail">×</view>
+      </view>
+      
+      <!-- 弹窗内容 -->
+      <view class="detail-content">
+        <!-- 装扮/头像框预览 -->
+        <view wx:if="{{currentItem.type !== 'fonts'}}" class="item-preview">
+          <image src="{{currentItem.image}}" mode="aspectFit" class="detail-image"></image>
+        </view>
+        
+        <!-- 字体预览 -->
+        <view wx:if="{{currentItem.type === 'fonts'}}" class="font-detail-preview">
+          <view class="font-preview-large {{currentItem.current ? 'current' : ''}}" style="font-family: '{{currentItem.id}}'">森森字体预览</view>
+          <text class="font-preview-text" style="font-family: '{{currentItem.id}}'">ABCDEFGHIJKLMNOPQRSTUVWXYZ</text>
+          <text class="font-preview-text" style="font-family: '{{currentItem.id}}'">abcdefghijklmnopqrstuvwxyz</text>
+          <text class="font-preview-text" style="font-family: '{{currentItem.id}}'">1234567890</text>
+        </view>
+        
+        <!-- 价格和状态 -->
+        <view class="item-price-status">
+          <view wx:if="{{!currentItem.unlocked && currentItem.type !== 'fonts'}}" class="detail-price">{{currentItem.price}} 🪙</view>
+          <view wx:if="{{!currentItem.unlocked && currentItem.type === 'fonts'}}" class="detail-price">{{currentItem.price}} 🪙</view>
+          
+          <view wx:if="{{currentItem.unlocked && currentItem.type !== 'fonts'}}" class="detail-owned">已拥有</view>
+          <view wx:if="{{currentItem.current && currentItem.type === 'fonts'}}" class="detail-current">当前使用中</view>
+          <view wx:if="{{currentItem.unlocked && !currentItem.current && currentItem.type === 'fonts'}}" class="detail-owned">已拥有</view>
+        </view>
+      </view>
+      
+      <!-- 弹窗底部 -->
+      <view class="detail-footer">
+        <!-- 装扮购买按钮 -->
+        <button wx:if="{{currentItem.type !== 'fonts' && !currentItem.unlocked}}" 
+                class="detail-btn purchase-btn" 
+                bindtap="purchaseItem">
+          购买 {{currentItem.price}} 🪙
+        </button>
+        
+        <!-- 字体购买按钮 -->
+        <button wx:if="{{currentItem.type === 'fonts' && !currentItem.unlocked}}" 
+                class="detail-btn purchase-btn" 
+                bindtap="purchaseItem">
+          购买 {{currentItem.price}} 🪙
+        </button>
+        
+        <!-- 装扮已拥有 -->
+        <button wx:if="{{currentItem.type !== 'fonts' && currentItem.unlocked}}" 
+                class="detail-btn owned-btn" disabled>
+          已拥有
+        </button>
+        
+        <!-- 字体使用按钮 -->
+        <button wx:if="{{currentItem.type === 'fonts' && currentItem.unlocked && !currentItem.current}}" 
+                class="detail-btn use-btn" 
+                bindtap="useFont">
+          使用字体
+        </button>
+        
+        <!-- 字体当前使用中 -->
+        <button wx:if="{{currentItem.type === 'fonts' && currentItem.current}}" 
+                class="detail-btn current-btn" disabled>
+          当前使用中
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

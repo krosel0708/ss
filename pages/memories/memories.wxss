@@ -1,0 +1,451 @@
+/* 森森回忆页面样式 */
+
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  padding-top: 100rpx;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 页面标题 */
+.page-header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.page-title {
+  font-size: 48rpx;
+  color: #2E7D32;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  font-size: 28rpx;
+  color: #9C27B0;
+  display: block;
+}
+
+/* 添加回忆按钮 */
+.add-btn-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30rpx;
+  padding: 0 30rpx;
+}
+
+.add-memory-btn {
+  background: linear-gradient(135deg, #9C27B0, #BA68C8);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 20rpx 30rpx;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 15rpx rgba(156, 39, 176, 0.4);
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  margin-right: 10rpx;
+}
+
+/* 过滤标签 */
+.filter-tabs {
+  display: flex;
+  margin: 0 30rpx 30rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 30rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.filter-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15rpx 0;
+  transition: all 0.3s ease;
+}
+
+.filter-item.active {
+  background-color: rgba(156, 39, 176, 0.2);
+}
+
+.filter-icon {
+  font-size: 32rpx;
+  margin-bottom: 5rpx;
+}
+
+/* 回忆列表 */
+.memories-list {
+  flex: 1;
+  padding: 0 30rpx;
+  overflow-y: auto;
+}
+
+.memory-item {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.memory-item:active {
+  transform: scale(0.98);
+}
+
+/* 回忆头部 */
+.memory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.memory-type-icon {
+  font-size: 36rpx;
+}
+
+.memory-timestamp {
+  font-size: 24rpx;
+  color: #9E9E9E;
+  flex: 1;
+  text-align: center;
+}
+
+.memory-actions {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 15rpx;
+  font-size: 30rpx;
+  background-color: #F1F8E9;
+  border-radius: 50%;
+}
+
+/* 回忆标题 */
+.memory-title {
+  font-size: 36rpx;
+  color: #2E7D32;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+/* 回忆媒体内容 */
+.memory-media {
+  margin-bottom: 20rpx;
+  border-radius: 15rpx;
+  overflow: hidden;
+}
+
+.memory-image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 15rpx;
+}
+
+.memory-video {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  border-radius: 15rpx;
+  overflow: hidden;
+}
+
+.memory-video-thumbnail {
+  width: 100%;
+  height: 100%;
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80rpx;
+  height: 80rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: white;
+}
+
+/* 回忆内容 */
+.memory-content {
+  font-size: 30rpx;
+  color: #424242;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+/* 回忆底部 */
+.memory-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.memory-likes {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #9C27B0;
+  padding: 10rpx 20rpx;
+  background-color: rgba(156, 39, 176, 0.1);
+  border-radius: 20rpx;
+}
+
+.like-icon {
+  margin-right: 10rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #9E9E9E;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.empty-action-btn {
+  background-color: #9C27B0;
+  color: white;
+  border: none;
+  border-radius: 30rpx;
+  padding: 15rpx 30rpx;
+  font-size: 28rpx;
+}
+
+/* 添加/编辑回忆弹窗 */
+.memory-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.memory-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.memory-panel {
+  width: 90%;
+  height: 85vh;
+  background-color: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.memory-modal.show .memory-panel {
+  transform: scale(1);
+}
+
+/* 弹窗头部 */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F1F8E9;
+}
+
+.panel-title {
+  font-size: 36rpx;
+  color: #2E7D32;
+  font-weight: bold;
+}
+
+.panel-close {
+  width: 60rpx;
+  height: 60rpx;
+  font-size: 40rpx;
+  color: #9C27B0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #F1F8E9;
+}
+
+/* 弹窗内容 */
+.panel-content {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #2E7D32;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 15rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #FAFAFA;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #FAFAFA;
+}
+
+/* 类型选择器 */
+.type-selector {
+  display: flex;
+  justify-content: space-between;
+}
+
+.type-option {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  border-radius: 15rpx;
+  background-color: #F1F8E9;
+  transition: all 0.3s ease;
+}
+
+.type-option.active {
+  background-color: rgba(156, 39, 176, 0.2);
+  border: 2rpx solid #9C27B0;
+}
+
+.type-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.type-name {
+  font-size: 24rpx;
+  color: #424242;
+}
+
+/* 媒体选择器 */
+.media-selector {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 15rpx;
+  background-color: #F1F8E9;
+  overflow: hidden;
+}
+
+.media-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.media-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #9E9E9E;
+}
+
+.placeholder-icon {
+  font-size: 60rpx;
+  margin-bottom: 15rpx;
+}
+
+/* 弹窗底部 */
+.panel-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-top: 1rpx solid #F1F8E9;
+}
+
+.panel-btn {
+  width: 45%;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancel-btn {
+  background-color: #F1F8E9;
+  color: #9C27B0;
+  border: none;
+}
+
+.save-btn {
+  background-color: #9C27B0;
+  color: white;
+  border: none;
+}
+
+.save-btn[disabled] {
+  background-color: #E0E0E0;
+  color: #9E9E9E;
+}

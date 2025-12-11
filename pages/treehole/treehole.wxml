@@ -1,0 +1,157 @@
+<!-- 树洞&广场页面 -->
+<view class="container {{fontClass}} {{pageTransition ? 'page-enter' : ''}}" style="background-image: url('{{getImageUrl('background', 'treehole-bg')}}');">
+
+  <!-- 页面过渡动画 -->
+  <view class="tree-transition {{pageTransition ? '' : 'hidden'}}">
+    <view class="tree-leaves"></view>
+  </view>
+
+  <!-- 头像入口 -->
+  <view class="avatar-container" bindtap="onAvatarTap">
+    <image class="avatar" src="{{userInfo.avatar || getImageUrl('avatar', 'default-avatar-80')}}" mode="aspectFill"></image>
+    <image class="avatar-frame" src="{{userInfo.avatarFrame || getImageUrl('avatar', 'default-frame-96')}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs-container">
+    <view class="tab-item {{currentTab === 'square' ? 'active' : ''}}" bindtap="switchTab" data-tab="square">
+      <text class="tab-icon">🌲</text>
+      <text class="tab-text">广场</text>
+    </view>
+    <view class="tab-item {{currentTab === 'treehole' ? 'active' : ''}}" bindtap="switchTab" data-tab="treehole">
+      <text class="tab-icon">🌳</text>
+      <text class="tab-text">树洞</text>
+    </view>
+  </view>
+
+  <!-- 广场内容 -->
+  <view class="square-container" wx:if="{{currentTab === 'square'}}">
+    <!-- 龙猫AI向导入口 -->
+    <view class="ai-guide-entry" bindtap="showAIGuide">
+      <image class="ai-icon" src="/images/mine/向导.png"></image>
+      <text class="ai-text">龙猫向导</text>
+    </view>
+    
+    <!-- 发布按钮 -->
+    <view class="publish-btn-container">
+      <button class="publish-btn" bindtap="openShoutInput">
+        <text class="publish-icon">📢</text>
+        <text>喊话广场</text>
+      </button>
+    </view>
+
+    <!-- 森林地图 -->
+    <view class="forest-map" style="width: {{mapWidth}}rpx; height: {{mapHeight}}rpx;">
+      <!-- 回声点 -->
+      <view class="echo-point {{echo.size > 40 ? 'large' : echo.size > 30 ? 'medium' : ''}}" 
+            wx:for="{{echoPositions}}" 
+            wx:key="id" 
+            style="left: {{echo.x}}rpx; top: {{echo.y}}rpx; width: {{echo.size}}rpx; height: {{echo.size}}rpx; opacity: {{echo.opacity}};"
+            bindtap="onEchoTap"
+            data-id="{{echo.id}}"
+            catchlongpress="removeEcho"
+            data-id="{{echo.id}}">
+        <view class="echo-inner"></view>
+      </view>
+
+      <!-- 角色位置 -->
+      <view class="character" style="left: {{characterPosition.x - 30}}rpx; top: {{characterPosition.y - 30}}rpx;">
+        <image src="{{getImageUrl('character', 'default-head-120')}}" mode="aspectFit"></image>
+      </view>
+
+    <!-- 龙猫AI提示 -->
+    <view class="ai-tip" wx:if="{{shouts.length > 0 && !aiTipShown}}">
+      <text class="tip-text">💡 龙猫小精灵在守护这片森林，点击喊话试试看~</text>
+    </view>
+    
+    <!-- 森林地图遮罩层，用于捕捉触摸事件 -->
+    <movable-area class="movable-area" style="width: {{mapWidth}}rpx; height: {{mapHeight}}rpx;">
+        <movable-view class="movable-view" 
+                     direction="all" 
+                     x="{{characterPosition.x}}" 
+                     y="{{characterPosition.y}}" 
+                     out-of-bounds="false"
+                     bindchange="moveCharacter">
+          <!-- 这是一个不可见的移动视图，用于控制角色移动 -->
+        </movable-view>
+      </movable-area>
+    </view>
+
+    <!-- 喊话列表 -->
+    <view class="shouts-list">
+      <view class="shout-item" wx:for="{{shouts}}" wx:key="id">
+        <view class="shout-content">{{item.content}}</view>
+        <view class="shout-meta">
+          <text class="shout-author">{{item.authorName}}</text>
+          <text class="shout-time">{{item.relativeTime}}</text>
+          <text class="shout-likes">{{item.likes}} 回声</text>
+        </view>
+        <!-- AI回声显示 -->
+        <view class="ai-echo" wx:if="{{item.echo}}">
+          <image class="echo-icon" src="/images/mine/向导.png"></image>
+          <text class="echo-text">龙猫回声：{{item.echo}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 树洞内容 -->
+  <view class="treehole-container" wx:if="{{currentTab === 'treehole'}}">
+    <!-- 发布按钮 -->
+    <view class="publish-btn-container">
+      <button class="publish-btn" bindtap="openTreeholeInput">
+        <text class="publish-icon">📮</text>
+        <text>投递心声</text>
+      </button>
+    </view>
+
+    <!-- 过滤标签 -->
+    <view class="filter-tabs">
+      <view class="filter-item {{messageFilter === 'all' ? 'active' : ''}}" bindtap="filterMessages" data-filter="all">
+        全部
+      </view>
+      <view class="filter-item {{messageFilter === 'recent' ? 'active' : ''}}" bindtap="filterMessages" data-filter="recent">
+        最新
+      </view>
+      <view class="filter-item {{messageFilter === 'popular' ? 'active' : ''}}" bindtap="filterMessages" data-filter="popular">
+        热门
+      </view>
+    </view>
+
+    <!-- 树洞消息列表 -->
+    <scroll-view class="treehole-messages" scroll-y="true">
+      <view class="message-item" wx:for="{{filteredMessages}}" wx:key="id" bindtap="onMessageTap" data-id="{{item.id}}">
+        <view class="message-icon">🌙</view>
+        <view class="message-content">{{item.content}}</view>
+        <view class="message-meta">
+          <text class="message-time">{{item.relativeTime}}</text>
+          <text class="message-likes">{{item.likes}} 共情</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 消息输入框 -->
+  <view class="message-input-overlay {{showMessageInput ? 'show' : ''}}" bindtap="closeMessageInput">
+    <view class="message-input-panel" catchtap="preventClose">
+      <view class="input-header">
+        <text class="input-title">{{inputType === 'shout' ? '喊话广场' : '投递树洞'}}</text>
+        <view class="close-btn" bindtap="closeMessageInput">×</view>
+      </view>
+      
+      <textarea class="message-textarea" 
+                placeholder="{{inputType === 'shout' ? '分享此刻的心情...' : '说出你的心事...'}}" 
+                value="{{messageContent}}"
+                bindinput="onMessageInput"
+                maxlength="{{inputType === 'shout' ? 100 : 200}}"
+                auto-height></textarea>
+      
+      <view class="input-footer">
+        <text class="char-count">{{messageContent.length}}/{{inputType === 'shout' ? 100 : 200}}</text>
+        <button class="publish-confirm-btn" bindtap="publishMessage" disabled="{{!messageContent.trim()}}">
+          {{inputType === 'shout' ? '喊话' : '投递'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

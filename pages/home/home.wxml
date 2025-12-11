@@ -1,0 +1,121 @@
+<!-- 首页 - 森森小程序 -->
+<view class="container {{fontClass}} {{pageTransition ? 'page-enter' : ''}}" style="background-image: url('{{getImageUrl('background', 'home-bg')}}');">
+
+  <!-- 页面过渡动画 -->
+  <view class="tree-transition {{pageTransition ? 'show' : 'hidden'}}">
+    <view class="tree-leaves"></view>
+  </view>
+
+  <!-- 头像入口 -->
+  <view class="avatar-container" bindtap="onAvatarTap">
+    <image class="avatar" src="{{userInfo.avatar || getImageUrl('avatar', 'default-avatar-80')}}" mode="aspectFill"></image>
+    <image class="avatar-frame" src="{{userInfo.avatarFrame || getImageUrl('avatar', 'default-frame-96')}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 主要内容区 -->
+  <view class="main-content">
+    <!-- 顶部欢迎语 -->
+    <view class="welcome-section">
+      <text class="welcome-title">欢迎来到森森世界~</text>
+      <text class="welcome-subtitle">点击小人可以和它互动哦！</text>
+    </view>
+
+    <!-- 小人区域 -->
+    <view class="character-container">
+      <!-- 小人配饰 -->
+      <view class="character-accessory" animation="{{characterAnimation}}" bindtap="onCharacterTap">
+        <image src="{{getOutfitImageUrl('accessory', characterOutfits.accessory)}}" mode="aspectFit"></image>
+      </view>
+      
+      <!-- 小人头部 -->
+      <view class="character-head" animation="{{characterAnimation}}" bindtap="onCharacterTap">
+        <image src="{{getOutfitImageUrl('head', characterOutfits.head)}}" mode="aspectFit"></image>
+      </view>
+      
+      <!-- 小人身体 -->
+      <view class="character-body" animation="{{characterAnimation}}" bindtap="onCharacterTap">
+        <image src="{{getOutfitImageUrl('body', characterOutfits.body)}}" mode="aspectFit"></image>
+      </view>
+
+      <!-- 小人影子 -->
+      <view class="character-shadow"></view>
+    </view>
+
+    <!-- 装扮控制按钮 -->
+    <view class="outfit-controls">
+      <button class="btn-outfit" bindtap="toggleOutfitPanel">装扮我的小人</button>
+    </view>
+
+    <!-- 装扮选择面板 -->
+    <view class="outfit-panel {{showOutfitPanel ? 'show' : ''}}">
+      <view class="panel-header">
+        <text class="panel-title">选择装扮</text>
+        <view class="panel-close" bindtap="toggleOutfitPanel">×</view>
+      </view>
+      
+      <view class="panel-tabs">
+        <view class="tab-item {{currentCategory === 'head' ? 'active' : ''}}" bindtap="switchOutfitCategory" data-category="head">头部</view>
+        <view class="tab-item {{currentCategory === 'body' ? 'active' : ''}}" bindtap="switchOutfitCategory" data-category="body">身体</view>
+        <view class="tab-item {{currentCategory === 'accessory' ? 'active' : ''}}" bindtap="switchOutfitCategory" data-category="accessory">配饰</view>
+      </view>
+      
+      <scroll-view class="panel-content" scroll-x="true">
+        <view class="outfit-list">
+          <view class="outfit-item {{characterOutfits[currentCategory] === item.id ? 'active' : ''}}" 
+                wx:for="{{availableOutfits[currentCategory]}}" 
+                wx:key="id">
+            <view class="outfit-image-container">
+              <image src="{{item.image}}" mode="aspectFit"></image>
+              <view class="outfit-status">
+                <text wx:if="{{item.unlocked}}" class="status-owned">已拥有</text>
+                <text wx:else class="status-price">{{item.price}} 金币</text>
+              </view>
+            </view>
+            <text class="outfit-name">{{item.name}}</text>
+            <view class="outfit-actions">
+              <button wx:if="{{item.unlocked}}" 
+                      class="btn-wear {{characterOutfits[currentCategory] === item.id ? 'active' : ''}}" 
+                      bindtap="wearOutfit" 
+                      data-category="{{currentCategory}}" 
+                      data-id="{{item.id}}">
+                {{characterOutfits[currentCategory] === item.id ? '当前穿着' : '穿上'}}
+              </button>
+              <button wx:else 
+                      class="btn-buy" 
+                      bindtap="buyOutfit" 
+                      data-category="{{currentCategory}}" 
+                      data-id="{{item.id}}">
+                购买
+              </button>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="panel-footer">
+        <text class="coins-info">当前金币: {{userInfo.coins || 0}}</text>
+        <button class="btn-shop" bindtap="goToShop">前往商店</button>
+      </view>
+    </view>
+
+    <!-- 功能卡片区 -->
+    <view class="feature-cards">
+      <view class="feature-card" bindtap="goToTreehole">
+        <view class="card-icon tree-icon"></view>
+        <text class="card-title">树洞&广场</text>
+        <text class="card-desc">分享秘密，倾听回声</text>
+      </view>
+      
+      <view class="feature-card" bindtap="goToMemories">
+        <view class="card-icon memories-icon"></view>
+        <text class="card-title">森森回忆</text>
+        <text class="card-desc">珍藏美好时刻</text>
+      </view>
+    </view>
+
+    <!-- 底部信息 -->
+    <view class="footer-info">
+      <text class="footer-text">今天也要元气满满哦~</text>
+    </view>
+  </view>
+</view>

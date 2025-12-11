@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/treehole/treehole",
+    "pages/memories/memories",
+    "pages/shop/shop",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "森森",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#E8F5E9"
+  },
+  "tabBar": {
+    "color": "#81C784",
+    "selectedColor": "#2E7D32",
+    "backgroundColor": "#F1F8E9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/treehole/treehole",
+        "text": "树洞广场",
+        "iconPath": "images/icons/tree.png",
+        "selectedIconPath": "images/icons/tree-active.png"
+      },
+      {
+        "pagePath": "pages/memories/memories",
+        "text": "森森回忆",
+        "iconPath": "images/icons/memories.png",
+        "selectedIconPath": "images/icons/memories-active.png"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "商店",
+        "iconPath": "images/icons/shop.png",
+        "selectedIconPath": "images/icons/shop-active.png"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true,
+  "sitemapLocation": "sitemap.json",
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
+}
+}

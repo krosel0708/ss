@@ -1,0 +1,66 @@
+/* 龙猫AI相关样式 */
+
+.ai-guide-entry {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  display: flex;
+  align-items: center;
+  padding: 15rpx 25rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+  z-index: 20;
+}
+
+.ai-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 15rpx;
+  border-radius: 50%;
+}
+
+.ai-text {
+  font-size: 28rpx;
+  color: #9C27B0;
+  font-weight: bold;
+}
+
+/* AI回声样式 */
+.ai-echo {
+  margin-top: 20rpx;
+  padding: 15rpx;
+  background-color: rgba(156, 39, 176, 0.1);
+  border-left: 4rpx solid #9C27B0;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+.echo-icon {
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 15rpx;
+  border-radius: 50%;
+}
+
+.echo-text {
+  font-size: 26rpx;
+  color: #9C27B0;
+  flex: 1;
+}
+
+/* AI提示样式 */
+.ai-tip {
+  text-align: center;
+  padding: 20rpx;
+  margin-bottom: 30rpx;
+  background-color: rgba(156, 39, 176, 0.05);
+  border-radius: 30rpx;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #9C27B0;
+  line-height: 1.5;
+}

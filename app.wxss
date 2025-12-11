@@ -1,0 +1,430 @@
+/* 森森小程序全局样式 */
+
+/* 微信小程序支持的可爱字体样式 */
+/* 注意：微信小程序不支持外部字体，使用系统字体替代 */
+
+/* 圆润字体 */
+@font-face {
+  font-family: 'CuteRound';
+  src: local('PingFang SC'), local('Helvetica Neue'), local('Arial');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 默认字体 */
+@font-face {
+  font-family: 'CuteDefault';
+  src: local('PingFang SC'), local('Helvetica Neue'), local('Arial');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 温柔字体 */
+@font-face {
+  font-family: 'CuteGentle';
+  src: local('STKaiti'), local('KaiTi'), local(' serif');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 活泼字体 */
+@font-face {
+  font-family: 'CuteLively';
+  src: local('STHeiti'), local('SimHei'), local('sans-serif');
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* 柔软字体 */
+@font-face {
+  font-family: 'CuteSoft';
+  src: local('PingFang SC'), local('Helvetica Neue'), local('Arial');
+  font-weight: 300;
+  font-style: normal;
+}
+
+/* 粗体字体 */
+@font-face {
+  font-family: 'CuteBold';
+  src: local('STHeiti'), local('SimHei'), local('sans-serif');
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* 俏皮字体 */
+@font-face {
+  font-family: 'CutePlayful';
+  src: local('STFangsong'), local('FangSong'), local('cursive');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 优雅字体 */
+@font-face {
+  font-family: 'CuteElegant';
+  src: local('STSong'), local('SimSun'), local('serif');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 花哨字体 */
+@font-face {
+  font-family: 'CuteFancy';
+  src: local('STKaiti'), local('KaiTi'), local('cursive');
+  font-weight: normal;
+  font-style: italic;
+}
+
+/* 异想天开字体 */
+@font-face {
+  font-family: 'CuteWhimsy';
+  src: local('STFangsong'), local('FangSong'), local('cursive');
+  font-weight: normal;
+  font-style: italic;
+}
+
+/* 可爱字体类 */
+.font-cute-round {
+  font-family: 'CuteRound', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  border-radius: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+.font-cute-default {
+  font-family: 'CuteDefault', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.font-cute-gentle {
+  font-family: 'CuteGentle', 'STKaiti', 'KaiTi', serif;
+  font-weight: 400;
+  letter-spacing: 2rpx;
+}
+
+.font-cute-lively {
+  font-family: 'CuteLively', 'STHeiti', 'SimHei', sans-serif;
+  font-weight: bold;
+  letter-spacing: 1rpx;
+}
+
+.font-cute-soft {
+  font-family: 'CuteSoft', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  letter-spacing: 1rpx;
+}
+
+.font-cute-bold {
+  font-family: 'CuteBold', 'STHeiti', 'SimHei', sans-serif;
+  font-weight: bold;
+  letter-spacing: 1rpx;
+}
+
+.font-cute-playful {
+  font-family: 'CutePlayful', 'STFangsong', 'FangSong', cursive;
+  font-style: italic;
+  letter-spacing: 2rpx;
+}
+
+.font-cute-elegant {
+  font-family: 'CuteElegant', 'STSong', 'SimSun', serif;
+  font-weight: 400;
+  letter-spacing: 1rpx;
+}
+
+.font-cute-fancy {
+  font-family: 'CuteFancy', 'STKaiti', 'KaiTi', cursive;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.font-cute-whimsy {
+  font-family: 'CuteWhimsy', 'STFangsong', 'FangSong', cursive;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 2rpx;
+}
+
+/* 文字大小 */
+.text-xs {
+  font-size: 20rpx;
+}
+
+.text-sm {
+  font-size: 24rpx;
+}
+
+.text-base {
+  font-size: 28rpx;
+}
+
+.text-lg {
+  font-size: 32rpx;
+}
+
+.text-xl {
+  font-size: 36rpx;
+}
+
+.text-2xl {
+  font-size: 42rpx;
+}
+
+.text-3xl {
+  font-size: 48rpx;
+}
+
+/* 文字颜色 */
+.text-primary {
+  color: #1B5E20;
+}
+
+.text-secondary {
+  color: #424242;
+}
+
+.text-accent {
+  color: #F57C00;
+}
+
+.text-success {
+  color: #2E7D32;
+}
+
+.text-warning {
+  color: #FFA000;
+}
+
+.text-danger {
+  color: #D32F2F;
+}
+
+.text-white {
+  color: #FFFFFF;
+}
+
+.text-light {
+  color: #F1F8E9;
+}
+
+/* 全局样式 */
+page {
+  background-color: #E8F5E9;
+  font-family: 'CuteRound', sans-serif;
+  color: #1B5E20;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: #4CAF50;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  font-size: 30rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #4CAF50;
+  border: 2rpx solid #4CAF50;
+  border-radius: 50rpx;
+  padding: 18rpx 40rpx;
+  font-size: 30rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 头像样式 */
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar-container {
+  position: fixed;
+  top: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+
+.avatar-frame {
+  position: absolute;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  top: -8rpx;
+  left: -8rpx;
+  pointer-events: none;
+}
+
+/* 页面过渡动画 */
+.page-enter {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 树丛过渡动画 */
+.tree-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #2E7D32;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.tree-transition.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tree-transition.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tree-leaves {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(46, 125, 50, 0.8) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(46, 125, 50, 0.8) 0%, transparent 40%),
+    radial-gradient(circle at 40% 60%, rgba(46, 125, 50, 0.8) 0%, transparent 40%);
+  animation: partTrees 1.2s ease-in-out;
+}
+
+@keyframes partTrees {
+  0% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 通用布局样式 */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+/* 间距 */
+.mt-2 {
+  margin-top: 16rpx;
+}
+
+.mb-2 {
+  margin-bottom: 16rpx;
+}
+
+.mr-2 {
+  margin-right: 16rpx;
+}
+
+.ml-2 {
+  margin-left: 16rpx;
+}
+
+.p-2 {
+  padding: 16rpx;
+}
+
+.px-4 {
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+}
+
+.py-4 {
+  padding-top: 32rpx;
+  padding-bottom: 32rpx;
+}
+
+/* 全局动画类 */
+.animation-none {
+  animation: none !important;
+}
+
+.animation-fast {
+  animation-duration: 0.3s !important;
+}
+
+.animation-slow {
+  animation-duration: 1.5s !important;
+}

@@ -1,0 +1,406 @@
+/* 首页样式 */
+
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  padding-top: 100rpx;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* 主要内容区 */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 30rpx;
+}
+
+/* 欢迎区域 */
+.welcome-section {
+  margin-bottom: 50rpx;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 40rpx;
+  padding: 30rpx 50rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  width: 90%;
+}
+
+.welcome-title {
+  font-size: 42rpx;
+  color: #2E7D32;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.welcome-subtitle {
+  font-size: 28rpx;
+  color: #4CAF50;
+  display: block;
+}
+
+/* 小人容器 */
+.character-container {
+  position: relative;
+  width: 300rpx;
+  height: 400rpx;
+  margin: 30rpx 0 50rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.character-head {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  z-index: 30;
+  margin-bottom: 10rpx;
+  transform-origin: center bottom;
+}
+
+.character-head image {
+  width: 100%;
+  height: 100%;
+}
+
+.character-body {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  z-index: 20;
+  margin-bottom: 20rpx;
+  transform-origin: center bottom;
+}
+
+.character-body image {
+  width: 100%;
+  height: 100%;
+}
+
+.character-accessory {
+  position: absolute;
+  top: -30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100rpx;
+  height: 100rpx;
+  z-index: 40;
+}
+
+.character-accessory image {
+  width: 100%;
+  height: 100%;
+}
+
+.character-shadow {
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180rpx;
+  height: 20rpx;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+}
+
+/* 装扮控制按钮 */
+.outfit-controls {
+  margin-bottom: 50rpx;
+}
+
+.btn-outfit {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 6rpx 15rpx rgba(76, 175, 80, 0.4);
+}
+
+/* 装扮选择面板 */
+.outfit-panel {
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 75vh;
+  background-color: #FFFFFF;
+  border-top-left-radius: 30rpx;
+  border-top-right-radius: 30rpx;
+  box-shadow: 0 -5rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.outfit-panel.show {
+  bottom: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1px solid #F1F8E9;
+}
+
+.panel-title {
+  font-size: 36rpx;
+  color: #2E7D32;
+  font-weight: bold;
+}
+
+.panel-close {
+  width: 60rpx;
+  height: 60rpx;
+  font-size: 40rpx;
+  color: #81C784;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #F1F8E9;
+}
+
+.panel-tabs {
+  display: flex;
+  border-bottom: 1px solid #F1F8E9;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx 0;
+  font-size: 30rpx;
+  color: #81C784;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  color: #2E7D32;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 4rpx;
+  background-color: #4CAF50;
+  border-radius: 4rpx;
+}
+
+.panel-content {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: auto;
+}
+
+.outfit-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.outfit-item {
+  width: 48%;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background-color: #F1F8E9;
+  transition: all 0.3s ease;
+}
+
+.outfit-item.active {
+  background-color: #E8F5E9;
+  border: 2rpx solid #4CAF50;
+}
+
+.outfit-image-container {
+  position: relative;
+  width: 100%;
+  height: 150rpx;
+  margin-bottom: 15rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 15rpx;
+  overflow: hidden;
+}
+
+.outfit-image-container image {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.outfit-status {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 6rpx 10rpx;
+  border-radius: 10rpx;
+  font-size: 20rpx;
+}
+
+.status-owned {
+  background-color: rgba(76, 175, 80, 0.8);
+}
+
+.status-price {
+  background-color: rgba(255, 152, 0, 0.8);
+}
+
+.outfit-name {
+  font-size: 28rpx;
+  color: #424242;
+  text-align: center;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.outfit-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-wear {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 30rpx;
+  padding: 12rpx 30rpx;
+  font-size: 26rpx;
+  margin: 0 10rpx;
+}
+
+.btn-wear.active {
+  background-color: #81C784;
+}
+
+.btn-buy {
+  background-color: #FFC107;
+  color: white;
+  border: none;
+  border-radius: 30rpx;
+  padding: 12rpx 30rpx;
+  font-size: 26rpx;
+  margin: 0 10rpx;
+}
+
+.panel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-top: 1px solid #F1F8E9;
+}
+
+.coins-info {
+  font-size: 32rpx;
+  color: #FFC107;
+  font-weight: bold;
+}
+
+.btn-shop {
+  background-color: #FFC107;
+  color: white;
+  border: none;
+  border-radius: 30rpx;
+  padding: 15rpx 30rpx;
+  font-size: 28rpx;
+}
+
+/* 功能卡片区 */
+.feature-cards {
+  display: flex;
+  justify-content: space-between;
+  width: 90%;
+  margin-bottom: 40rpx;
+}
+
+.feature-card {
+  width: 48%;
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 40rpx 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.feature-card:active {
+  transform: scale(0.95);
+}
+
+.card-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tree-icon {
+  background-color: #E8F5E9;
+}
+
+.tree-icon::before {
+  content: '🌳';
+  font-size: 50rpx;
+}
+
+.memories-icon {
+  background-color: #F3E5F5;
+}
+
+.memories-icon::before {
+  content: '📸';
+  font-size: 50rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  color: #2E7D32;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  text-align: center;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: #81C784;
+  text-align: center;
+}
+
+/* 底部信息 */
+.footer-info {
+  margin-top: auto;
+  padding: 20rpx;
+}
+
+.footer-text {
+  font-size: 28rpx;
+  color: #81C784;
+  text-align: center;
+}
